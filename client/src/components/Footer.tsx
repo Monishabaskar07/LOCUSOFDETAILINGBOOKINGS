@@ -60,9 +60,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLookup }) => {
             <h3 className="mb-1 text-[10px] sm:text-sm font-black uppercase tracking-wider text-white">Email</h3>
             <a
               href="mailto:Locusofdetailing@gmail.com"
-              className="text-[10px] sm:text-sm font-medium text-neutral-300 transition-colors hover:text-white"
+              className="break-all text-[10px] sm:text-sm font-medium text-neutral-300 transition-colors hover:text-white"
             >
-              Email Us
+              Locusofdetailing@gmail.com
             </a>
           </section>
 
@@ -80,7 +80,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLookup }) => {
               href="tel:+917200772103"
               className="text-[10px] sm:text-sm font-semibold text-neutral-300 transition-colors hover:text-white"
             >
-              Call Us
+              +91 72007 72103
             </a>
             <a
               href="https://wa.me/917200772103"
@@ -105,9 +105,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLookup }) => {
               href="https://instagram.com/locus.of.detailing"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[10px] sm:text-sm font-medium text-neutral-300 transition-colors hover:text-white"
+              className="break-all text-[10px] sm:text-sm font-medium text-neutral-300 transition-colors hover:text-white"
             >
-              Follow Us
+              @locus.of.detailing
             </a>
           </section>
         </div>
