@@ -3,14 +3,14 @@ import React, { useState, useEffect } from 'react';
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<'hero' | 'services' | 'booking' | 'contact'>('hero');
+  const [activeSection, setActiveSection] = useState<'hero' | 'services' | 'contact'>('hero');
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
 
       // Section highlight calculation
-      const sections: ('hero' | 'services' | 'booking' | 'contact')[] = ['contact', 'booking', 'services', 'hero'];
+      const sections: ('hero' | 'services' | 'contact')[] = ['contact', 'services', 'hero'];
       const scrollPosition = window.scrollY + 180;
 
       // Bottom of page check -> activate contact
@@ -33,7 +33,7 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollTo = (id: 'hero' | 'services' | 'booking' | 'contact') => {
+  const scrollTo = (id: 'hero' | 'services' | 'contact') => {
     setMobileMenuOpen(false);
     setActiveSection(id);
     const el = document.getElementById(id);
@@ -42,10 +42,9 @@ export const Navbar: React.FC = () => {
     }
   };
 
-  const navItems: { id: 'hero' | 'services' | 'booking' | 'contact'; label: string }[] = [
+  const navItems: { id: 'hero' | 'services' | 'contact'; label: string }[] = [
     { id: 'hero', label: 'HOME' },
     { id: 'services', label: 'SERVICES' },
-    { id: 'booking', label: 'BOOK' },
     { id: 'contact', label: 'CONTACT' },
   ];
 
