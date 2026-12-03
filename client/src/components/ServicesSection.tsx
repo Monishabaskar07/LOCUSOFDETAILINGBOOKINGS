@@ -16,17 +16,20 @@ export const ServicesSection: React.FC = () => (
         >
           OUR SERVICES
         </h2>
+
         <div className="absolute inset-0 flex flex-col items-center justify-center px-4">
           <span className="text-[11px] font-mono font-black uppercase tracking-[0.3em] text-neutral-200 sm:text-sm">
             EXCELLENCE IN AUTOMOTIVE CARE
           </span>
+
           <p className="mt-3 text-sm font-bold text-white sm:text-base">
             Precision care and protection, tailored to your vehicle.
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      {/* Mobile: 2 cards | Desktop: 3 cards */}
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6">
         {SERVICE_CATALOG.map((service, index) => (
           <article
             key={service.slug}
@@ -46,23 +49,29 @@ export const ServicesSection: React.FC = () => (
               />
             </a>
 
-            <div className="flex flex-1 flex-col p-5 sm:p-6">
+            <div className="flex flex-1 flex-col p-4 sm:p-6">
               <p className="mb-2 text-[10px] font-mono font-bold tracking-[0.2em] text-neutral-500">
                 SERVICE 0{index + 1}
               </p>
-              <h3 className="font-display text-lg font-black uppercase tracking-wide text-white sm:text-xl">
+
+              <h3 className="font-display text-base font-black uppercase tracking-wide text-white sm:text-xl">
                 {service.title}
               </h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-neutral-400">
+
+              <p className="mt-3 flex-1 text-xs leading-relaxed text-neutral-400 sm:text-sm">
                 {service.description}
               </p>
 
               <a
                 href={`/services/${service.slug}`}
-                className="mt-6 flex w-full items-center justify-between gap-3 rounded-lg border border-neutral-700 bg-black px-4 py-3 text-xs font-black uppercase tracking-wider text-white transition-colors hover:border-white hover:bg-neutral-900"
+                className="mt-5 flex w-full items-center justify-between gap-2 rounded-lg border border-neutral-700 bg-black px-3 py-2.5 text-[10px] font-black uppercase tracking-wider text-white transition-colors hover:border-white hover:bg-neutral-900 sm:px-4 sm:py-3 sm:text-xs"
               >
-                <span>EXPLORE SERVICE</span>
-                <ArrowRight aria-hidden="true" className="h-4 w-4 flex-shrink-0" />
+                <span>EXPLORE</span>
+
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 flex-shrink-0 sm:h-4 sm:w-4"
+                />
               </a>
             </div>
           </article>

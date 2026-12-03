@@ -49,66 +49,65 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLookup }) => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
           <section
-            className={`flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-950 p-4 text-center hover:border-neutral-600 sm:p-5 ${revealMotionClass}`}
+            className={`flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-950 p-2.5 sm:p-5 text-center hover:border-neutral-600 ${revealMotionClass}`}
             style={{ transitionDelay: hasEntered ? '250ms' : '0ms' }}
           >
-            <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-neutral-700 bg-black text-white">
-              <Mail aria-hidden="true" className="h-4 w-4" />
+            <span className="mb-2 flex h-8 w-8 items-center justify-center rounded-full border border-neutral-700 bg-black text-white">
+              <Mail aria-hidden="true" className="h-3.5 w-3.5" />
             </span>
-            <h3 className="mb-2 text-sm font-black uppercase tracking-wider text-white">Email</h3>
+            <h3 className="mb-1 text-[10px] sm:text-sm font-black uppercase tracking-wider text-white">Email</h3>
             <a
               href="mailto:Locusofdetailing@gmail.com"
-              className="break-all text-sm font-medium text-neutral-300 transition-colors hover:text-white"
+              className="text-[10px] sm:text-sm font-medium text-neutral-300 transition-colors hover:text-white"
             >
-              Locusofdetailing@gmail.com
+              Email Us
             </a>
           </section>
 
           <section
-            className={`flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-950 p-4 text-center hover:border-neutral-600 sm:p-5 ${revealMotionClass}`}
+            className={`flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-950 p-2.5 sm:p-5 text-center hover:border-neutral-600 ${revealMotionClass}`}
             style={{ transitionDelay: hasEntered ? '400ms' : '0ms' }}
           >
-            <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-neutral-700 bg-black text-white">
-              <Phone aria-hidden="true" className="h-4 w-4" />
+            <span className="mb-2 flex h-8 w-8 items-center justify-center rounded-full border border-neutral-700 bg-black text-white">
+              <Phone aria-hidden="true" className="h-3.5 w-3.5" />
             </span>
-            <h3 className="mb-2 text-sm font-black uppercase tracking-wider text-white">
-              Phone &amp; WhatsApp
+            <h3 className="mb-1 text-[10px] sm:text-sm font-black uppercase tracking-wider text-white">
+              Call
             </h3>
             <a
               href="tel:+917200772103"
-              className="text-sm font-semibold text-neutral-300 transition-colors hover:text-white"
+              className="text-[10px] sm:text-sm font-semibold text-neutral-300 transition-colors hover:text-white"
             >
-              + 91 72007 72103
+              Call Us
             </a>
             <a
               href="https://wa.me/917200772103"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-2 text-sm font-bold text-white underline decoration-neutral-600 underline-offset-4 transition-colors hover:decoration-white"
+              className="mt-2 inline-flex items-center gap-1 text-[10px] sm:text-sm font-bold text-white underline decoration-neutral-600 underline-offset-4 hover:decoration-white"
             >
-              <MessageCircle aria-hidden="true" className="h-4 w-4" />
-              Chat on WhatsApp
+              <MessageCircle aria-hidden="true" className="h-3 w-3" />
+              WhatsApp
             </a>
-            <p className="mt-4 text-xs text-neutral-400">We&apos;re available Mon-Sat, 9am-7pm.</p>
           </section>
 
           <section
-            className={`flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-950 p-4 text-center hover:border-neutral-600 sm:p-5 ${revealMotionClass}`}
+            className={`flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-950 p-2.5 sm:p-5 text-center hover:border-neutral-600 ${revealMotionClass}`}
             style={{ transitionDelay: hasEntered ? '550ms' : '0ms' }}
           >
-            <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-neutral-700 bg-black text-white">
-              <Instagram aria-hidden="true" className="h-4 w-4" />
+            <span className="mb-2 flex h-8 w-8 items-center justify-center rounded-full border border-neutral-700 bg-black text-white">
+              <Instagram aria-hidden="true" className="h-3.5 w-3.5" />
             </span>
-            <h3 className="mb-2 text-sm font-black uppercase tracking-wider text-white">Instagram</h3>
+            <h3 className="mb-1 text-[10px] sm:text-sm font-black uppercase tracking-wider text-white">Instagram</h3>
             <a
               href="https://instagram.com/locus.of.detailing"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-neutral-300 transition-colors hover:text-white"
+              className="text-[10px] sm:text-sm font-medium text-neutral-300 transition-colors hover:text-white"
             >
-              locus.of.detailing
+              Follow Us
             </a>
           </section>
         </div>
