@@ -239,24 +239,6 @@ function getTodayInIndia(): string {
   return `${part('year')}-${part('month')}-${part('day')}`;
 }
 
-// On Mondays only the 3 morning slots (7-9 AM, 9-11 AM, 11 AM-1 PM) are removed,
-// keeping the afternoon slots (1-3 PM, 3-5 PM, 5-7 PM). All other days show all 6 slots.
-function isSlotAvailableForDay(dateString: string, slotTime: string): boolean {
-  const dayOfWeek = new Date(`${dateString}T00:00:00`).getDay(); // 1 = Monday, 0 = Sunday
-  const isMonday = dayOfWeek === 1;
-
-  if (isMonday) {
-    const mondayMorningSlots = new Set([
-      '7:00 AM – 9:00 AM',
-      '9:00 AM – 11:00 AM',
-      '11:00 AM – 1:00 PM',
-    ]);
-    return !mondayMorningSlots.has(slotTime);
-  }
-
-  return true;
-}
-
 export const BookingFlow: React.FC<BookingFlowProps> = ({ onComplete, initialService }) => {
   const [bookingData, setBookingData] = useState<BookingStepData>(() => ({
     serviceSelection: initialService ? { category: initialService } : null,
@@ -722,7 +704,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({ onComplete, initialSer
                 </p>
               )}
               <div className="grid grid-cols-1 gap-2">
-                {dayData.slots.filter((slot) => isSlotAvailableForDay(selectedDate, slot.time)).map((slot) => {
+                {dayData.slots.map((slot) => {
                   const isSelected = bookingData.selectedSlot?.slotId === slot.slotId;
                   const isBooked = slot.status === 'BOOKED';
                   return (

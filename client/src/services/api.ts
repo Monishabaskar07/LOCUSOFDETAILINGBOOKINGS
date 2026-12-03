@@ -16,7 +16,12 @@ export async function getSlotsAvailability(date: string): Promise<DayAvailabilit
   if (!res.ok || !data?.success || !data.data) {
     throw new Error(data?.message || `Failed to fetch slot availability (HTTP ${res.status}).`);
   }
-  if (!Array.isArray(data.data.slots) || data.data.slots.length !== 6) {
+  const expectedSlotCount = new Date(`${date}T00:00:00.000Z`).getUTCDay() === 1 ? 3 : 6;
+  if (
+    !Array.isArray(data.data.slots) ||
+    data.data.slots.length !== expectedSlotCount ||
+    data.data.totalSlots !== expectedSlotCount
+  ) {
     throw new Error('Availability service returned an incomplete slot list. Please try again.');
   }
 

@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
 import { Appointment } from '../models/Appointment.js';
-import { FIXED_SLOTS, getSlotById, BUSINESS_TIMEZONE } from '../config/slots.js';
+import { getSlotsForDate, getSlotById, BUSINESS_TIMEZONE } from '../config/slots.js';
 import { notifyBusinessOwner } from '../services/notificationService.js';
 import { broadcastSlotBooked } from '../services/socketService.js';
 import crypto from 'crypto';
@@ -91,7 +91,7 @@ const verifyBookingSchema = z.object({
 
 /**
  * GET /api/slots?date=YYYY-MM-DD
- * Fetch real-time availability of all 5 slots for the requested date.
+ * Fetch real-time availability of all slots offered on the requested date.
  */
 export async function getSlotsAvailability(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
@@ -110,13 +110,9 @@ export async function getSlotsAvailability(req: Request, res: Response, next: Ne
       res.status(400).json({ success: false, message: 'Invalid calendar date.' });
       return;
     }
-    if (parsedDate.getUTCDay() === 0) {
-      res.status(400).json({ success: false, message: 'Bookings are unavailable on Sundays.' });
-      return;
-    }
-
     const today = getTodayInKolkata();
     const isPast = dateQuery < today;
+    const dateSlots = getSlotsForDate(dateQuery);
 
     // Fetch existing active bookings for this date
     const bookedAppointments = await Appointment.find({
@@ -126,7 +122,7 @@ export async function getSlotsAvailability(req: Request, res: Response, next: Ne
 
     const bookedSlotIds = new Set(bookedAppointments.map((a) => a.slotId));
 
-    const slots = FIXED_SLOTS.map((slot) => {
+    const slots = dateSlots.map((slot) => {
       const isBooked = isPast || bookedSlotIds.has(slot.slotId);
       return {
         slotId: slot.slotId,
@@ -147,7 +143,7 @@ export async function getSlotsAvailability(req: Request, res: Response, next: Ne
         isPast,
         today,
         slots,
-        totalSlots: FIXED_SLOTS.length,
+        totalSlots: dateSlots.length,
         availableSlots: availableCount,
         isFullyBooked: availableCount === 0,
       },
@@ -171,10 +167,6 @@ export async function createAppointment(req: Request, res: Response, next: NextF
       res.status(400).json({ success: false, message: 'Invalid calendar date.' });
       return;
     }
-    if (parsedDate.getUTCDay() === 0) {
-      res.status(400).json({ success: false, message: 'Bookings are unavailable on Sundays.' });
-      return;
-    }
     if (validatedData.appointmentDate < today) {
       res.status(400).json({
         success: false,
@@ -183,11 +175,12 @@ export async function createAppointment(req: Request, res: Response, next: NextF
       return;
     }
 
-    const slotConfig = getSlotById(validatedData.slotId);
+    const dateSlots = getSlotsForDate(validatedData.appointmentDate);
+    const slotConfig = dateSlots.find((slot) => slot.slotId === validatedData.slotId);
     if (!slotConfig) {
       res.status(400).json({
         success: false,
-        message: 'Invalid slot selection. Please select one of the six available time slots.',
+        message: 'That time slot is not available on the selected date. Please choose an available time slot.',
       });
       return;
     }

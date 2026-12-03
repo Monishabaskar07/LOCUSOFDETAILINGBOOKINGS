@@ -20,7 +20,7 @@ export const WhyChooseUs: React.FC = () => {
     },
     {
       title: 'Reliable Appointment Scheduling',
-      desc: 'Choose an available appointment time from our Monday-to-Saturday booking calendar.',
+      desc: 'Choose an available appointment time any day of the week. Mondays offer afternoon slots only.',
       icon: Clock,
     },
     {
@@ -87,6 +87,9 @@ export const WhyChooseUs: React.FC = () => {
                 <div className="text-5xl font-display font-black text-white tracking-tighter">
                   6 <span className="text-lg font-light text-gray-400">TIME SLOTS</span>
                 </div>
+                <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-neutral-500">
+                  3 afternoon slots on Mondays
+                </p>
 
                 <p className="text-xs text-gray-400 mt-4 leading-relaxed font-light">
                   Select a preferred appointment time from the live availability calendar.

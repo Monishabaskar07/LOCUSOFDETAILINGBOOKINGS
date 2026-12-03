@@ -16,6 +16,11 @@ export const FIXED_SLOTS: readonly FixedSlot[] = [
 
 export const BUSINESS_TIMEZONE = 'Asia/Kolkata';
 
+export function getSlotsForDate(date: string): readonly FixedSlot[] {
+  const dayOfWeek = new Date(`${date}T00:00:00.000Z`).getUTCDay();
+  return dayOfWeek === 1 ? FIXED_SLOTS.slice(3) : FIXED_SLOTS;
+}
+
 export function getSlotById(slotId: number): FixedSlot | undefined {
   return FIXED_SLOTS.find(s => s.slotId === slotId);
 }
