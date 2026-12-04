@@ -1,6 +1,9 @@
+import { ServiceCategory } from '../types/booking';
+
 export interface ServiceInfo {
   slug: string;
   title: string;
+  bookingCategory: ServiceCategory;
   image: string;
   imageAlt: string;
   description: string;
@@ -9,12 +12,14 @@ export interface ServiceInfo {
   detailTitle?: string;
   detailDescription?: string;
   serviceIncludes?: string[];
+  bookingActionLabel?: 'GET QUOTE' | 'ENQUIRE NOW';
 }
 
 export const SERVICE_CATALOG: ServiceInfo[] = [
   {
     slug: 'detailing',
     title: 'DETAILING',
+    bookingCategory: 'detailing',
     image: '/images/services/detailing.jpg',
     imageAlt: 'Vehicle being carefully hand washed during detailing',
     description: 'Bring back a clean, refined finish with careful interior and exterior detailing.',
@@ -22,12 +27,13 @@ export const SERVICE_CATALOG: ServiceInfo[] = [
     information: [
       'Careful interior and exterior cleaning',
       'Paint surface cleaning and gloss refinement',
-      'Choose from three detailing packages',
+      'Choose a detailing package when booking',
     ],
   },
   {
     slug: 'ceramic-coating',
     title: 'CERAMIC COATING',
+    bookingCategory: 'ceramic_coating',
     image: '/images/services/ceramic-coating.png',
     imageAlt: 'Ceramic coating being applied to a vehicle panel',
     description: 'Enhance paint gloss with a protective ceramic coating and water-repellent finish.',
@@ -46,10 +52,12 @@ export const SERVICE_CATALOG: ServiceInfo[] = [
       'UV & Contaminant Protection',
       'Final Quality Inspection',
     ],
+    bookingActionLabel: 'GET QUOTE',
   },
   {
     slug: 'graphene-coating',
     title: 'GRAPHENE COATING',
+    bookingCategory: 'graphene_coating',
     image: '/images/services/graphene-coating.jpg',
     imageAlt: 'Glossy vehicle paint with protective coating droplets',
     description: 'Add a graphene-enhanced protective finish for a slick, high-gloss appearance.',
@@ -68,10 +76,12 @@ export const SERVICE_CATALOG: ServiceInfo[] = [
       'Heat, UV & Contaminant Resistance',
       'Final Quality Inspection',
     ],
+    bookingActionLabel: 'GET QUOTE',
   },
   {
     slug: 'ppf',
     title: 'PPF',
+    bookingCategory: 'ppf_film',
     image: '/images/services/ppf.jpg',
     imageAlt: 'Clear paint protection film being fitted to a vehicle',
     description: 'Help protect vulnerable painted panels from road debris and everyday wear.',
@@ -91,10 +101,12 @@ export const SERVICE_CATALOG: ServiceInfo[] = [
       'UV & Stain Protection',
       'Bubble-Free Professional Finish',
     ],
+    bookingActionLabel: 'GET QUOTE',
   },
   {
     slug: 'sun-film',
     title: 'SUN FILM',
+    bookingCategory: 'sun_film',
     image: '/images/services/sun-film.png',
     imageAlt: 'Dark automotive window film on a vehicle side window',
     description: 'Improve cabin comfort with professionally fitted automotive window film.',
@@ -113,6 +125,7 @@ export const SERVICE_CATALOG: ServiceInfo[] = [
       'Glare Reduction',
       'Bubble-Free Professional Finish',
     ],
+    bookingActionLabel: 'ENQUIRE NOW',
   },
 ];
 

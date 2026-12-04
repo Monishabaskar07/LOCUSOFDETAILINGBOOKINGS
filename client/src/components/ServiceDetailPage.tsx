@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowLeft, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { ServiceInfo } from '../data/services';
 
 interface ServiceDetailPageProps {
@@ -216,6 +216,13 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service })
             </div>
           </section>
 
+          <a
+            href="/?service=detailing#booking"
+            className="mt-8 flex w-full items-center justify-center gap-3 rounded-lg border border-white bg-white px-5 py-4 text-sm font-black uppercase tracking-wider text-black transition-colors hover:bg-neutral-200"
+          >
+            BOOK NOW
+            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </a>
         </div>
       ) : (
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:py-20">
@@ -250,6 +257,33 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service })
               </ul>
             </div>
 
+            {service.bookingActionLabel === 'GET QUOTE' ? (
+              <section className="mt-8 rounded-xl border border-neutral-700 bg-neutral-950 p-5 sm:p-6">
+                <h2 className="font-display text-xl font-black uppercase tracking-wide text-white">
+                  GET A QUOTE
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-400">
+                  Contact our team for pricing and coverage options tailored to your vehicle.
+                </p>
+                <a
+                  href={`https://wa.me/917200772103?text=${encodeURIComponent(`Hi, I would like a quote for ${service.detailTitle ?? service.title}.`)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-5 flex w-full items-center justify-center gap-3 rounded-lg border border-white bg-white px-5 py-4 text-sm font-black uppercase tracking-wider text-black transition-colors hover:bg-neutral-200"
+                >
+                  REQUEST A QUOTE ON WHATSAPP
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </a>
+              </section>
+            ) : (
+              <a
+                href={`/?service=${encodeURIComponent(service.bookingCategory)}#booking`}
+                className="mt-8 flex w-full items-center justify-center gap-3 rounded-lg border border-white bg-white px-5 py-4 text-sm font-black uppercase tracking-wider text-black transition-colors hover:bg-neutral-200"
+              >
+                BOOK NOW
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+            )}
           </div>
         </div>
       )}

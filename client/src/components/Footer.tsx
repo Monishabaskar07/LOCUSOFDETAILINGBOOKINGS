@@ -1,7 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Instagram, Mail, MessageCircle, Phone } from 'lucide-react';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onOpenLookup?: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onOpenLookup }) => {
   const contactContentRef = useRef<HTMLDivElement>(null);
   const [hasEntered, setHasEntered] = useState(false);
 
@@ -116,6 +120,14 @@ export const Footer: React.FC = () => {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] text-gray-500">
+            {onOpenLookup && (
+              <button
+                onClick={onOpenLookup}
+                className="text-gray-400 transition-colors hover:text-white"
+              >
+                Lookup Booking
+              </button>
+            )}
             <a href="#hero" className="transition-colors hover:text-white">Privacy Policy</a>
             <a href="#hero" className="transition-colors hover:text-white">Terms and Conditions</a>
             <a href="#hero" className="transition-colors hover:text-white">Safety Standards</a>
